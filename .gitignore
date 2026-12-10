@@ -1,2 +1,5 @@
 learning-kanban-data.json
 Backup-*/
+node_modules/
+dist/
+.wrangler/
