@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Concept Master</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cg fill='%23e6e9ef'%3E%3Crect x='12' y='14' width='10' height='36' rx='3'/%3E%3Crect x='27' y='14' width='10' height='24' rx='3'/%3E%3Crect x='42' y='14' width='10' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          <div class="logo">
+            <svg width="16" height="16" viewBox="12 14 40 36" fill="currentColor" aria-hidden="true">
+              <rect x="12" y="14" width="10" height="36" rx="3" />
+              <rect x="27" y="14" width="10" height="24" rx="3" />
+              <rect x="42" y="14" width="10" height="14" rx="3" />
+            </svg>
+          </div>
+          Concept Master
+        </div>
+        <nav id="nav"></nav>
+        <div class="stats" id="stats"></div>
+        <div class="aside-foot">
+          <button class="btn sm" data-act="export">Export</button>
+          <button class="btn sm" data-act="import">Import</button>
+          <button class="btn sm" data-act="linkfile" id="filebtn" hidden>
+            Save to file
+          </button>
+          <button class="btn sm" data-act="cloud" id="cloudbtn" hidden>
+            Sign in to sync
+          </button>
+        </div>
+        <div class="small muted" id="savestat" style="padding: 6px 2px"></div>
+        <input type="file" id="file" accept="application/json" hidden />
+      </aside>
+      <main id="app"></main>
+    </div>
+    <dialog id="dlg"></dialog>
+    <div class="qn-box" id="qn" hidden>
+      <div class="qn-h">Quick note<span class="sp"></span><button class="icon" data-act="qnClose" title="Close (Esc)">✕</button></div>
+      <input id="qnTitle" placeholder="Heading (optional)" />
+      <select id="qnCat" title="Category"></select>
+      <textarea id="qnBody" placeholder="Write anything…"></textarea>
+      <div class="qn-f"><span class="small muted" id="qnMsg">Ctrl+Enter to save · goes to Scratchpad</span><span class="sp"></span><button class="btn pri sm" data-act="qnSave">Save</button></div>
+    </div>
+    <button class="qn-fab" id="qnFab" data-act="qnOpen" title="Quick note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </button>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script defer src="content.js"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>

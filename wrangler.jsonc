@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learnapp",
+  "compatibility_date": "2026-12-07",
+  "observability": {
+    "enabled": true
+  },
+  // Runs before every `wrangler deploy` and `wrangler dev`.
+  "build": {
+    "command": "npm run build"
+  },
+  // Only the built output is published, never the repo itself.
+  "assets": {
+    "directory": "./dist"
+  }
+}
