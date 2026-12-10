@@ -23,8 +23,8 @@ async function emit(name, text) {
   const dot = name.lastIndexOf(".");
   const file = `assets/${name.slice(0, dot)}.${hash(text)}${name.slice(dot)}`;
   await writeFile(`${OUT}/${file}`, text);
-  console.log(`  /${file}  ${(text.length / 1024).toFixed(0)} KiB`);
-  return `/${file}`;
+  console.log(`  ${file}  ${(text.length / 1024).toFixed(0)} KiB`);
+  return file; // relative, so the site also works under a sub-path (GitHub Pages /learnapp/)
 }
 
 await rm(OUT, { recursive: true, force: true });
