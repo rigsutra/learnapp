@@ -1219,6 +1219,30 @@
         padding: 2px;
         flex: none;
       }
+      /* Paused projects on the Today card: one chip per project so name and button wrap together. */
+      .paused-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .paused-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        font-size: 12px;
+        color: var(--mu);
+        background: var(--s3);
+        border: 1px solid var(--bd);
+        border-radius: 999px;
+        padding: 2px 3px 2px 10px;
+      }
+      .paused-chip .btn.sm {
+        border-radius: 999px;
+        padding: 2px 9px;
+      }
       .tag-paused {
         font-size: 11px;
         font-weight: 600;
@@ -29037,7 +29061,7 @@
           <h1>${fmt(day, { weekday: "long", month: "long", day: "numeric" })}</h1>
           <div class="wk">${wi ? `<span class="dot" style="--c:${proj(wi.pid).color}"></span> Week ${wn} · ${esc(proj(wi.pid).name)} · <b style="color:var(--tx)">${esc(wi.theme)}</b>` : weekNo(day) < 1 ? `Plan starts ${fmt(S.start)}` : weekNo(day) > CUR.length ? `Beyond the ${CUR.length}-week plan` : "No plan tasks this week"}</div>
           ${wi ? `<div class="small muted" style="margin-top:4px">${esc(wi.goal)}</div>` : ""}
-          ${pausedP.length ? `<div class="small muted" style="margin-top:6px">Paused: ${pausedP.map((p) => `<span class="dot" style="--c:${p.color}"></span>${esc(p.name)} <button class="btn sm" data-act="pstart" data-id="${p.id}">Resume now</button>`).join(" ")}</div>` : ""}
+          ${pausedP.length ? `<div class="paused-row"><span class="small muted">Paused</span>${pausedP.map((p) => `<span class="paused-chip" title="Tasks are off the calendar until you resume"><span class="dot" style="--c:${p.color}"></span>${esc(p.name)}<button class="btn sm" data-act="pstart" data-id="${p.id}">Resume</button></span>`).join("")}</div>` : ""}
           <div class="kpis">
             <div class="kpi"><b>${ts.filter((t) => t.status === "done").length}/${ts.length}</b><span>Tasks</span></div>
             <div class="kpi"><b>${hl.length}/${S.habits.length}</b><span>Routine</span></div>
