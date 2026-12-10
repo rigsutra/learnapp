@@ -1799,6 +1799,7 @@
       <div class="qn-h">Quick note<span class="sp"></span><button class="icon" data-act="qnClose" title="Close (Esc)">✕</button></div>
       <input id="qnTitle" placeholder="Heading (optional)" />
       <select id="qnCat" title="Category"></select>
+      <input id="qnNewCat" placeholder="New category name · Enter to add" hidden />
       <textarea id="qnBody" placeholder="Write anything…"></textarea>
       <div class="qn-f"><span class="small muted" id="qnMsg">Ctrl+Enter to save · goes to Scratchpad</span><span class="sp"></span><button class="btn pri sm" data-act="qnSave">Save</button></div>
     </div>
@@ -29375,8 +29376,28 @@
           keep = scrCats().some((c) => c.id === sel.value)
             ? sel.value
             : scrNewCat();
-        sel.innerHTML = scrCatOpts(keep);
-        sel.hidden = !scrCats().length;
+        sel.innerHTML =
+          scrCatOpts(keep) + `<option value="new">+ New category…</option>`;
+        $("#qnNewCat").hidden = true;
+        $("#qnBody").focus();
+      }
+      // "+ New category…" in the quick note: name it inline, then it is selected.
+      function qnAddCat() {
+        const inp = $("#qnNewCat"),
+          name = inp.value.trim();
+        if (!name) return inp.focus();
+        const c = {
+          id: uid(),
+          name,
+          color: SCR_COLORS[scrCats().length % SCR_COLORS.length],
+        };
+        scrCats().push(c);
+        save();
+        render();
+        inp.value = "";
+        inp.hidden = true;
+        $("#qnCat").innerHTML =
+          scrCatOpts(c.id) + `<option value="new">+ New category…</option>`;
         $("#qnBody").focus();
       }
       function qnSave() {
@@ -29389,7 +29410,7 @@
           id: uid(),
           title: title || "Quick note · " + fmt(today()),
           body: bo.value,
-          cat: $("#qnCat").value,
+          cat: $("#qnCat").value === "new" ? "" : $("#qnCat").value,
           upd: Date.now(),
         });
         ti.value = bo.value = "";
@@ -30864,6 +30885,12 @@
           save();
           return render();
         }
+        if (t.id === "qnCat") {
+          const inp = $("#qnNewCat");
+          inp.hidden = t.value !== "new";
+          if (!inp.hidden) inp.focus();
+          return;
+        }
         if (t.id === "bflt") {
           bFilter = t.value;
           render();
@@ -31022,6 +31049,10 @@
         if (e.target.id === "scrNewCat" && e.key === "Enter") {
           e.preventDefault();
           return addScrCat();
+        }
+        if (e.target.id === "qnNewCat" && e.key === "Enter") {
+          e.preventDefault();
+          return qnAddCat();
         }
         if (e.target.closest && e.target.closest("#qn")) {
           if (e.key === "Escape") qnToggle(false);
