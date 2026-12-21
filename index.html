@@ -28762,6 +28762,11 @@
                 : "Saved in this browser only";
       async function cloudPush() {
         if (!sb || !cloudUser) return;
+        try {
+          const d = await cloudFetch();
+          S.bk = S.bk || {};
+          if (d && d.bk && mergeBk(S.bk, d.bk) && pdfRedraw) pdfRedraw();
+        } catch (e) {}
         const { error } = await sb
           .from("kanban_state")
           .upsert({ user_id: cloudUser.id, data: S, saved_at: S.savedAt || 0 });
@@ -28830,7 +28835,14 @@
             // The account's row wins. Local data is only kept when it is this account's own newer, unsynced edit;
             // a fresh or anonymous browser copy (even if edited a moment ago) must never overwrite it.
             if (owner === cloudUser.id && (S.savedAt || 0) > (d.savedAt || 0)) await cloudPush();
-            else cloudAdopt(d);
+            else {
+              const mine = owner === cloudUser.id ? S.bk : null;
+              cloudAdopt(d);
+              if (mine) {
+                S.bk = S.bk || {};
+                if (mergeBk(S.bk, mine)) await cloudPush();
+              }
+            }
           } else {
             // No row yet: upload what is here, unless it belongs to another account or was made after a sign-out.
             if (owner && owner !== cloudUser.id) S = seed();
@@ -30648,6 +30660,54 @@
         } catch (e) {}
       }
 
+      /* ---- Book data merges per highlight (newest edit wins, deletions are kept as tombstones), so two devices never overwrite each other's highlights. ---- */
+      const hlU = (h) => h.u || h.ts || 0;
+      function mergeBk(into, from) {
+        let changed = false;
+        for (const [k, r] of Object.entries(from || {})) {
+          const m = into[k];
+          if (!m) {
+            into[k] = r;
+            changed = true;
+            continue;
+          }
+          const byId = new Map((m.hl || []).map((h) => [h.id, h]));
+          let c = false;
+          for (const h of r.hl || []) {
+            const x = byId.get(h.id);
+            if (!x || hlU(h) > hlU(x)) {
+              byId.set(h.id, h);
+              c = true;
+            }
+          }
+          if (c) m.hl = [...byId.values()];
+          if ((r.pt || 0) > (m.pt || 0)) {
+            m.page = r.page;
+            m.pt = r.pt;
+            c = true;
+          }
+          changed = changed || c;
+        }
+        return changed;
+      }
+      let pdfRedraw = null;
+      async function cloudRefreshBk() {
+        if (!sb || !cloudUser) return;
+        try {
+          const d = await cloudFetch();
+          S.bk = S.bk || {};
+          if (d && d.bk && mergeBk(S.bk, d.bk)) {
+            try {
+              localStorage.setItem(KEY, JSON.stringify(S));
+            } catch (e) {}
+            if (pdfRedraw) pdfRedraw();
+          }
+        } catch (e) {}
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) cloudRefreshBk();
+      });
+
       /* ---- PDF reader: PDF.js draws only the pages near the screen. Last page and highlights live in S.bk, so they sync with the rest of the state. ---- */
       const PDFB = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/";
       const HLC = { y: "#ffe14d", g: "#6ee7a0", b: "#7cc4ff", p: "#f9a8d4" };
@@ -30678,6 +30738,7 @@
       async function openBook(url, title) {
         if (pdfOpen) return;
         pdfOpen = true;
+        await Promise.race([cloudRefreshBk(), new Promise((r) => setTimeout(r, 3000))]);
         const key = decodeURIComponent(url.split("?")[0].split("/").pop());
         const rec = bkOf(key, title);
         const ov = document.createElement("div");
@@ -30717,7 +30778,7 @@
           const pe = pageEl(n);
           if (!pe || !pe._on) return;
           pe.querySelector(".pdfr-hl").innerHTML = rec.hl
-            .filter((h) => h.p === n)
+            .filter((h) => h.p === n && !h.x)
             .flatMap((h) =>
               h.r.map(
                 (r) =>
@@ -30727,8 +30788,9 @@
             .join("");
         };
         const refreshSide = () => {
-          q(".pdfr-c").textContent = rec.hl.length ? `(${rec.hl.length})` : "";
-          const list = [...rec.hl].sort((a, b) => a.p - b.p || a.ts - b.ts);
+          const live = rec.hl.filter((h) => !h.x);
+          q(".pdfr-c").textContent = live.length ? `(${live.length})` : "";
+          const list = [...live].sort((a, b) => a.p - b.p || a.ts - b.ts);
           side.innerHTML = list.length
             ? list
                 .map(
@@ -30814,6 +30876,10 @@
           [...pagesEl.children].forEach((d) => io.observe(d));
           sc.scrollTop = pageEl(goto).offsetTop - 8;
         };
+        pdfRedraw = () => {
+          for (const pe of pagesEl.children) if (pe._on) drawHl(+pe.dataset.n);
+          refreshSide();
+        };
         const jump = (n) => {
           n = Math.min(Math.max(1, n | 0), doc.numPages);
           sc.scrollTop = pageEl(n).offsetTop - 8;
@@ -30821,6 +30887,7 @@
         const remember = () => {
           if (rec.page !== cur) {
             rec.page = cur;
+            rec.pt = Date.now();
             save();
           }
         };
@@ -30886,7 +30953,8 @@
             ]);
           if (!rects.length) return;
           const t = getSelection().toString().replace(/\s+/g, " ").trim();
-          rec.hl.push({ id: uid(), p: n, c, t: t.slice(0, 500), r: rects, ts: Date.now() });
+          const now = Date.now();
+          rec.hl.push({ id: uid(), p: n, c, t: t.slice(0, 500), r: rects, ts: now, u: now });
           save();
           getSelection().removeAllRanges();
           selBar.hidden = true;
@@ -30907,6 +30975,7 @@
           if (io) io.disconnect();
           if (doc) doc.destroy();
           doc = null;
+          pdfRedraw = null;
           ov.remove();
           document.body.style.overflow = "";
           pdfOpen = false;
@@ -30926,7 +30995,10 @@
             if (h) jump(h.p);
           } else if (r === "del") {
             const h = rec.hl.find((x) => x.id === b.dataset.id);
-            rec.hl = rec.hl.filter((x) => x.id !== b.dataset.id);
+            if (h) {
+              h.x = 1;
+              h.u = Date.now();
+            }
             save();
             if (h) drawHl(h.p);
             refreshSide();
