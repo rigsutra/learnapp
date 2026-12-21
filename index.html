@@ -28451,7 +28451,7 @@
       }
 
       // Bump when CUR or IDEAS change; saved data is migrated by matching titles.
-      const CV = 8;
+      const CV = 9;
 
       function buildTasks(start) {
         const tasks = [];
@@ -28564,7 +28564,10 @@
           ],
           library: d.library
             ? [
-                ...d.library,
+                // Drop book links from earlier builds (local books/ and r2.dev) so the current ones replace them.
+                ...d.library.filter(
+                  (l) => !/^books\/|\.r2\.dev\//.test(l.url || ""),
+                ),
                 ...base.library.filter(
                   (l) => !d.library.some((x) => x.url === l.url),
                 ),
