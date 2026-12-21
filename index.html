@@ -29924,11 +29924,24 @@
                 `<div class="lib-row"><span><span class="k k-${esc(l.kind)}">${esc(l.kind)}</span></span><div class="t"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a><div>${esc(proj(l.pid).name)}${l.weeks.size ? " · used in W" + [...l.weeks].join(", W") : ""}</div></div><span></span></div>`,
             );
         } else {
-          rows = S.library
-            .filter((l) => l.freq === libTab && (!libProj || l.pid === libProj))
-            .map(
+          rows = (
+            libTab === "books" && bookList
+              ? [
+                  // Every PDF in the R2 bucket (found automatically), plus any book you added by hand from elsewhere.
+                  ...(libProj ? [] : bookList),
+                  ...S.library.filter(
+                    (l) =>
+                      l.freq === "books" &&
+                      !l.url.startsWith(BOOKS_BASE) &&
+                      (!libProj || l.pid === libProj),
+                  ),
+                ]
+              : S.library.filter(
+                  (l) => l.freq === libTab && (!libProj || l.pid === libProj),
+                )
+          ).map(
               (l) =>
-                `<div class="lib-row"><span><span class="k k-${esc(l.kind)}">${esc(l.kind)}</span></span><div class="t"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.title)}</a><div>${l.pid ? esc(proj(l.pid).name) + (l.note ? " · " : "") : ""}${esc(l.note)}</div></div><button class="icon" data-act="editLib" data-id="${l.id}" title="Edit">✎</button></div>`,
+                `<div class="lib-row"><span><span class="k k-${esc(l.kind)}">${esc(l.kind)}</span></span><div class="t"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.title)}</a><div>${l.pid ? esc(proj(l.pid).name) + (l.note ? " · " : "") : ""}${esc(l.note)}</div></div>${l.id ? `<button class="icon" data-act="editLib" data-id="${l.id}" title="Edit">✎</button>` : ""}</div>`,
             );
         }
         return `<div class="head"><h2>Library</h2><span class="sp"></span><button class="btn pri" data-act="newLib">+ Resource</button>
@@ -30605,6 +30618,34 @@
         el.dataset.sure = 1;
         el.textContent = "Click again to confirm";
         return false;
+      }
+
+      /* ---- Books found automatically: a small Cloudflare Worker lists the PDFs in the R2 bucket (see worker/books-list.js). ---- */
+      const BOOKS_BASE = "https://books.learn.ashishserver.space/";
+      let bookList = null;
+      try {
+        bookList = JSON.parse(localStorage.getItem("books-list") || "null");
+      } catch (e) {}
+      async function loadBooks() {
+        try {
+          const r = await fetch(BOOKS_BASE + "list.json", { cache: "no-cache" });
+          if (!r.ok) return;
+          const list = (await r.json())
+            .map((o) => ({
+              title: o.key.replace(/\.pdf$/i, ""),
+              url: BOOKS_BASE + encodeURIComponent(o.key),
+              kind: "pdf",
+              pid: "",
+              note: "",
+            }))
+            .sort((a, b) => a.title.localeCompare(b.title));
+          const same = JSON.stringify(list) === JSON.stringify(bookList);
+          bookList = list;
+          try {
+            localStorage.setItem("books-list", JSON.stringify(list));
+          } catch (e) {}
+          if (!same && (view === "books" || view === "library")) render();
+        } catch (e) {}
       }
 
       /* ---- PDF reader: PDF.js draws only the pages near the screen. Last page and highlights live in S.bk, so they sync with the rest of the state. ---- */
@@ -31627,6 +31668,7 @@
 
       if (!loadError) save(false);
       render();
+      loadBooks();
       initFile();
       initCloud();
       let lastToday = today();
