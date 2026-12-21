@@ -1789,6 +1789,30 @@
       .btn.pri.sm {
         font-weight: 600;
       }
+      .pdfr{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#2b2b2e;color:#eee}
+      .pdfr-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1c1c1e;border-bottom:1px solid #000;flex-wrap:wrap}
+      .pdfr-h .sp{flex:1}
+      .pdfr-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw;font-size:13px}
+      .pdfr-pgin{width:64px}
+      .pdfr-b{flex:1;display:flex;min-height:0;position:relative}
+      .pdfr-sc{flex:1;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
+      .pdfr-pages{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 8px;min-width:max-content}
+      .pdfr-pgel{position:relative;background:#fff;box-shadow:0 1px 6px #0008;flex:none}
+      .pdfr-pgel canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+      .pdfr-hl{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none}
+      .pdfr-hl i{position:absolute;opacity:.55;border-radius:2px}
+      .pdfr-pgel .textLayer{z-index:2}
+      .pdfr-side{width:300px;max-width:85vw;overflow:auto;background:#1c1c1e;border-left:1px solid #000;padding:10px}
+      .pdfr-side[hidden]{display:none}
+      @media (max-width:700px){.pdfr-side{position:absolute;right:0;top:0;bottom:0;z-index:5}}
+      .pdfr-hi{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #333;font-size:12px}
+      .pdfr-hi>i{width:10px;height:10px;border-radius:50%;margin-top:3px;flex:none}
+      .pdfr-hi>div{flex:1;cursor:pointer}
+      .pdfr-hi small{display:block;color:#999}
+      .pdfr-sel{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:12px;padding:10px 16px;background:#111;border-radius:999px;z-index:10;box-shadow:0 4px 16px #000a}
+      .pdfr-sel[hidden]{display:none}
+      .pdfr-sel button{width:30px;height:30px;border-radius:50%;border:2px solid #fff5;cursor:pointer}
+      .pdfr-msg{position:absolute;top:40%;left:0;right:0;text-align:center;color:#bbb}
     </style>
   </head>
   <body>
@@ -24655,7 +24679,7 @@
         ],
         [
           "Building Microservices 2nd Edition - Sam Newman",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Building%20Microservices%202nd%20Edition%20-%20Sam%20Newman.pdf",
+          "https://books.learn.ashishserver.space/Building%20Microservices%202nd%20Edition%20-%20Sam%20Newman.pdf",
           "pdf",
           "books",
           "",
@@ -24663,7 +24687,7 @@
         ],
         [
           "Clean Code A Handbook of Agile Software - Robert C Martin",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Clean%20Code%20A%20Handbook%20of%20Agile%20Software%20-%20Robert%20C%20Martin.pdf",
+          "https://books.learn.ashishserver.space/Clean%20Code%20A%20Handbook%20of%20Agile%20Software%20-%20Robert%20C%20Martin.pdf",
           "pdf",
           "books",
           "",
@@ -24671,7 +24695,7 @@
         ],
         [
           "Designing Data Intensive Applications",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Designing%20Data%20Intensive%20Applications.pdf",
+          "https://books.learn.ashishserver.space/Designing%20Data%20Intensive%20Applications.pdf",
           "pdf",
           "books",
           "",
@@ -24679,7 +24703,7 @@
         ],
         [
           "Designing Distributed Systems 2E - Brendan Burns",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Designing%20Distributed%20Systems%202E%20-%20Brendan%20Burns.pdf",
+          "https://books.learn.ashishserver.space/Designing%20Distributed%20Systems%202E%20-%20Brendan%20Burns.pdf",
           "pdf",
           "books",
           "",
@@ -24687,7 +24711,7 @@
         ],
         [
           "Designing Web APIs - Brenda Jin, Saurabh Sahni, Amir Shevat",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Designing%20Web%20APIs%20-%20Brenda%20Jin%2C%20Saurabh%20Sahni%2C%20Amir%20Shevat.pdf",
+          "https://books.learn.ashishserver.space/Designing%20Web%20APIs%20-%20Brenda%20Jin%2C%20Saurabh%20Sahni%2C%20Amir%20Shevat.pdf",
           "pdf",
           "books",
           "",
@@ -24695,7 +24719,7 @@
         ],
         [
           "Head First - Programming",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Head%20First%20-%20Programming.pdf",
+          "https://books.learn.ashishserver.space/Head%20First%20-%20Programming.pdf",
           "pdf",
           "books",
           "",
@@ -24703,7 +24727,7 @@
         ],
         [
           "Head First Design Patterns 2nd Edition - Eric Freeman",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Head%20First%20Design%20Patterns%202nd%20Edition%20-%20Eric%20Freeman.pdf",
+          "https://books.learn.ashishserver.space/Head%20First%20Design%20Patterns%202nd%20Edition%20-%20Eric%20Freeman.pdf",
           "pdf",
           "books",
           "",
@@ -24711,7 +24735,7 @@
         ],
         [
           "Head First Design Patterns [2nd Edition]",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Head%20First%20Design%20Patterns%20%5B2nd%20Edition%5D.pdf",
+          "https://books.learn.ashishserver.space/Head%20First%20Design%20Patterns%20%5B2nd%20Edition%5D.pdf",
           "pdf",
           "books",
           "",
@@ -24719,7 +24743,7 @@
         ],
         [
           "Head First JavaScript Programming A Brain-Friendly Guide",
-          "https://pub-6e9176aac84c43c29f72b4076f0ec3e8.r2.dev/Head%20First%20JavaScript%20Programming%20A%20Brain-Friendly%20Guide.pdf",
+          "https://books.learn.ashishserver.space/Head%20First%20JavaScript%20Programming%20A%20Brain-Friendly%20Guide.pdf",
           "pdf",
           "books",
           "",
@@ -28427,7 +28451,7 @@
       }
 
       // Bump when CUR or IDEAS change; saved data is migrated by matching titles.
-      const CV = 8;
+      const CV = 9;
 
       function buildTasks(start) {
         const tasks = [];
@@ -28540,7 +28564,10 @@
           ],
           library: d.library
             ? [
-                ...d.library,
+                // Drop book links from earlier builds (local books/ and r2.dev) so the current ones replace them.
+                ...d.library.filter(
+                  (l) => !/^books\/|\.r2\.dev\//.test(l.url || ""),
+                ),
                 ...base.library.filter(
                   (l) => !d.library.some((x) => x.url === l.url),
                 ),
@@ -29897,11 +29924,24 @@
                 `<div class="lib-row"><span><span class="k k-${esc(l.kind)}">${esc(l.kind)}</span></span><div class="t"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a><div>${esc(proj(l.pid).name)}${l.weeks.size ? " · used in W" + [...l.weeks].join(", W") : ""}</div></div><span></span></div>`,
             );
         } else {
-          rows = S.library
-            .filter((l) => l.freq === libTab && (!libProj || l.pid === libProj))
-            .map(
+          rows = (
+            libTab === "books" && bookList
+              ? [
+                  // Every PDF in the R2 bucket (found automatically), plus any book you added by hand from elsewhere.
+                  ...(libProj ? [] : bookList),
+                  ...S.library.filter(
+                    (l) =>
+                      l.freq === "books" &&
+                      !l.url.startsWith(BOOKS_BASE) &&
+                      (!libProj || l.pid === libProj),
+                  ),
+                ]
+              : S.library.filter(
+                  (l) => l.freq === libTab && (!libProj || l.pid === libProj),
+                )
+          ).map(
               (l) =>
-                `<div class="lib-row"><span><span class="k k-${esc(l.kind)}">${esc(l.kind)}</span></span><div class="t"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.title)}</a><div>${l.pid ? esc(proj(l.pid).name) + (l.note ? " · " : "") : ""}${esc(l.note)}</div></div><button class="icon" data-act="editLib" data-id="${l.id}" title="Edit">✎</button></div>`,
+                `<div class="lib-row"><span><span class="k k-${esc(l.kind)}">${esc(l.kind)}</span></span><div class="t"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.title)}</a><div>${l.pid ? esc(proj(l.pid).name) + (l.note ? " · " : "") : ""}${esc(l.note)}</div></div>${l.id ? `<button class="icon" data-act="editLib" data-id="${l.id}" title="Edit">✎</button>` : ""}</div>`,
             );
         }
         return `<div class="head"><h2>Library</h2><span class="sp"></span><button class="btn pri" data-act="newLib">+ Resource</button>
@@ -30579,6 +30619,361 @@
         el.textContent = "Click again to confirm";
         return false;
       }
+
+      /* ---- Books found automatically: a small Cloudflare Worker lists the PDFs in the R2 bucket (see worker/books-list.js). ---- */
+      const BOOKS_BASE = "https://books.learn.ashishserver.space/";
+      let bookList = null;
+      try {
+        bookList = JSON.parse(localStorage.getItem("books-list") || "null");
+      } catch (e) {}
+      async function loadBooks() {
+        try {
+          const r = await fetch(BOOKS_BASE + "list.json", { cache: "no-cache" });
+          if (!r.ok) return;
+          const list = (await r.json())
+            .map((o) => ({
+              title: o.key.replace(/\.pdf$/i, ""),
+              url: BOOKS_BASE + encodeURIComponent(o.key),
+              kind: "pdf",
+              pid: "",
+              note: "",
+            }))
+            .sort((a, b) => a.title.localeCompare(b.title));
+          const same = JSON.stringify(list) === JSON.stringify(bookList);
+          bookList = list;
+          try {
+            localStorage.setItem("books-list", JSON.stringify(list));
+          } catch (e) {}
+          if (!same && (view === "books" || view === "library")) render();
+        } catch (e) {}
+      }
+
+      /* ---- PDF reader: PDF.js draws only the pages near the screen. Last page and highlights live in S.bk, so they sync with the rest of the state. ---- */
+      const PDFB = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/";
+      const HLC = { y: "#ffe14d", g: "#6ee7a0", b: "#7cc4ff", p: "#f9a8d4" };
+      let pdfLib = null,
+        pdfOpen = false;
+      const bkOf = (key, title) => {
+        S.bk = S.bk || {};
+        return (S.bk[key] = S.bk[key] || { page: 1, hl: [], t: title });
+      };
+      async function loadPdfLib() {
+        if (pdfLib) return pdfLib;
+        const lib = await import(PDFB + "build/pdf.min.mjs");
+        lib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(
+          new Blob([`import "${PDFB}build/pdf.worker.min.mjs";`], {
+            type: "text/javascript",
+          }),
+        );
+        if (!document.getElementById("pdfcss")) {
+          const l = document.createElement("link");
+          l.id = "pdfcss";
+          l.rel = "stylesheet";
+          l.href = PDFB + "web/pdf_viewer.css";
+          document.head.appendChild(l);
+        }
+        return (pdfLib = lib);
+      }
+
+      async function openBook(url, title) {
+        if (pdfOpen) return;
+        pdfOpen = true;
+        const key = decodeURIComponent(url.split("?")[0].split("/").pop());
+        const rec = bkOf(key, title);
+        const ov = document.createElement("div");
+        ov.className = "pdfr";
+        ov.innerHTML = `<div class="pdfr-h"><button class="btn sm" data-r="close">✕ Close</button><b class="pdfr-t">${esc(title)}</b><span class="sp"></span>
+          <button class="btn sm" data-r="zo" title="Zoom out">−</button><button class="btn sm" data-r="zi" title="Zoom in">+</button>
+          <input class="pdfr-pgin" type="number" min="1" value="${rec.page}" aria-label="Page"><span class="pdfr-n"></span>
+          <button class="btn sm" data-r="side">Highlights <span class="pdfr-c"></span></button></div>
+          <div class="pdfr-b"><div class="pdfr-sc"><div class="pdfr-pages"></div><div class="pdfr-msg">Loading…</div></div><aside class="pdfr-side" hidden></aside></div>
+          <div class="pdfr-sel" hidden>${Object.entries(HLC)
+            .map(
+              ([k, c]) =>
+                `<button data-r="hl" data-c="${k}" style="background:${c}" title="Highlight"></button>`,
+            )
+            .join("")}</div>`;
+        document.body.appendChild(ov);
+        document.body.style.overflow = "hidden";
+        const q = (s) => ov.querySelector(s),
+          sc = q(".pdfr-sc"),
+          pagesEl = q(".pdfr-pages"),
+          msg = q(".pdfr-msg"),
+          side = q(".pdfr-side"),
+          selBar = q(".pdfr-sel"),
+          pgIn = q(".pdfr-pgin");
+        let doc = null,
+          io = null,
+          fit = 1,
+          zoom = 1,
+          cur = rec.page || 1,
+          selInfo = null,
+          selT = 0,
+          saveT = 0,
+          scrT = 0;
+        const pageEl = (n) => pagesEl.children[n - 1];
+
+        const drawHl = (n) => {
+          const pe = pageEl(n);
+          if (!pe || !pe._on) return;
+          pe.querySelector(".pdfr-hl").innerHTML = rec.hl
+            .filter((h) => h.p === n)
+            .flatMap((h) =>
+              h.r.map(
+                (r) =>
+                  `<i style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%;background:${HLC[h.c] || HLC.y}"></i>`,
+              ),
+            )
+            .join("");
+        };
+        const refreshSide = () => {
+          q(".pdfr-c").textContent = rec.hl.length ? `(${rec.hl.length})` : "";
+          const list = [...rec.hl].sort((a, b) => a.p - b.p || a.ts - b.ts);
+          side.innerHTML = list.length
+            ? list
+                .map(
+                  (h) =>
+                    `<div class="pdfr-hi"><i style="background:${HLC[h.c] || HLC.y}"></i><div data-r="go" data-id="${h.id}"><small>Page ${h.p}</small><span>${esc(h.t.slice(0, 160))}</span></div><button class="icon" data-r="del" data-id="${h.id}" title="Delete">✕</button></div>`,
+                )
+                .join("")
+            : '<div class="small muted">Select text in the book, then tap a colour to highlight it.</div>';
+        };
+
+        const releasePg = (n) => {
+          const pe = pageEl(n);
+          if (!pe || !pe._on) return;
+          pe._on = false;
+          pe._tok = (pe._tok || 0) + 1;
+          if (pe._task) pe._task.cancel();
+          const c = pe.querySelector("canvas");
+          c.width = c.height = 0;
+          pe.querySelector(".textLayer").replaceChildren();
+          pe.querySelector(".pdfr-hl").replaceChildren();
+        };
+        const renderPg = async (n) => {
+          const pe = pageEl(n);
+          if (!pe || pe._on) return;
+          pe._on = true;
+          const tok = (pe._tok = (pe._tok || 0) + 1);
+          try {
+            const page = await doc.getPage(n);
+            if (pe._tok !== tok) return;
+            const vp = page.getViewport({ scale: fit * zoom });
+            pe.style.width = vp.width + "px";
+            pe.style.height = vp.height + "px";
+            pe.style.setProperty("--scale-factor", fit * zoom);
+            pe.style.setProperty("--user-unit", 1);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2),
+              c = pe.querySelector("canvas");
+            c.width = Math.floor(vp.width * dpr);
+            c.height = Math.floor(vp.height * dpr);
+            pe._task = page.render({
+              canvasContext: c.getContext("2d"),
+              viewport: vp,
+              transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+            });
+            const tl = pe.querySelector(".textLayer");
+            tl.replaceChildren();
+            new pdfLib.TextLayer({
+              textContentSource: page.streamTextContent(),
+              container: tl,
+              viewport: vp,
+            }).render();
+            drawHl(n);
+            await pe._task.promise;
+          } catch (e) {
+            if (e && e.name !== "RenderingCancelledException") pe._on = false;
+          }
+        };
+
+        const build = (goto) => {
+          if (io) io.disconnect();
+          pagesEl.innerHTML = "";
+          const w = Math.max(280, Math.min(sc.clientWidth - 16, 1000));
+          fit = w / pagesEl._w1;
+          const h = w * pagesEl._ratio; // placeholder height until a page renders
+          for (let n = 1; n <= doc.numPages; n++) {
+            const d = document.createElement("div");
+            d.className = "pdfr-pgel";
+            d.dataset.n = n;
+            d.style.width = w * zoom + "px";
+            d.style.height = h * zoom + "px";
+            d.innerHTML =
+              '<canvas></canvas><div class="pdfr-hl"></div><div class="textLayer"></div>';
+            pagesEl.appendChild(d);
+          }
+          io = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) =>
+                e.isIntersecting
+                  ? renderPg(+e.target.dataset.n)
+                  : releasePg(+e.target.dataset.n),
+              ),
+            { root: sc, rootMargin: "1500px 0px" },
+          );
+          [...pagesEl.children].forEach((d) => io.observe(d));
+          sc.scrollTop = pageEl(goto).offsetTop - 8;
+        };
+        const jump = (n) => {
+          n = Math.min(Math.max(1, n | 0), doc.numPages);
+          sc.scrollTop = pageEl(n).offsetTop - 8;
+        };
+        const remember = () => {
+          if (rec.page !== cur) {
+            rec.page = cur;
+            save();
+          }
+        };
+
+        sc.addEventListener("scroll", () => {
+          clearTimeout(scrT);
+          scrT = setTimeout(() => {
+            if (!doc) return;
+            const top = sc.scrollTop + 60;
+            let n = 1;
+            for (const pe of pagesEl.children)
+              if (pe.offsetTop + pe.offsetHeight > top) {
+                n = +pe.dataset.n;
+                break;
+              }
+            cur = n;
+            pgIn.value = n;
+            clearTimeout(saveT);
+            saveT = setTimeout(remember, 1500);
+          }, 120);
+        });
+        pgIn.addEventListener("change", () => jump(+pgIn.value));
+
+        const onSel = () => {
+          clearTimeout(selT);
+          selT = setTimeout(() => {
+            const s = getSelection();
+            selInfo = null;
+            if (!s || s.isCollapsed || !s.rangeCount) {
+              selBar.hidden = true;
+              return;
+            }
+            const r = s.getRangeAt(0),
+              node = r.startContainer.parentElement,
+              pe = node && node.closest(".pdfr-pgel");
+            if (!pe || !pagesEl.contains(pe)) {
+              selBar.hidden = true;
+              return;
+            }
+            selInfo = { n: +pe.dataset.n, range: r };
+            selBar.hidden = false;
+          }, 150);
+        };
+        document.addEventListener("selectionchange", onSel);
+        const addHl = (c) => {
+          if (!selInfo) return;
+          const { n, range } = selInfo,
+            pr = pageEl(n).getBoundingClientRect();
+          const rects = [...range.getClientRects()]
+            .filter(
+              (r) =>
+                r.width > 1 &&
+                r.height > 1 &&
+                r.bottom > pr.top &&
+                r.top < pr.bottom &&
+                !(r.width > pr.width * 0.98 && r.height > pr.height * 0.5),
+            )
+            .map((r) => [
+              (r.left - pr.left) / pr.width,
+              (r.top - pr.top) / pr.height,
+              r.width / pr.width,
+              r.height / pr.height,
+            ]);
+          if (!rects.length) return;
+          const t = getSelection().toString().replace(/\s+/g, " ").trim();
+          rec.hl.push({ id: uid(), p: n, c, t: t.slice(0, 500), r: rects, ts: Date.now() });
+          save();
+          getSelection().removeAllRanges();
+          selBar.hidden = true;
+          selInfo = null;
+          drawHl(n);
+          refreshSide();
+        };
+        const onKey = (e) => {
+          if (e.key === "Escape") close();
+        };
+        document.addEventListener("keydown", onKey);
+        const close = () => {
+          remember();
+          clearTimeout(saveT);
+          document.removeEventListener("selectionchange", onSel);
+          document.removeEventListener("keydown", onKey);
+          window.removeEventListener("resize", onResize);
+          if (io) io.disconnect();
+          if (doc) doc.destroy();
+          doc = null;
+          ov.remove();
+          document.body.style.overflow = "";
+          pdfOpen = false;
+        };
+        ov.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-r]");
+          if (!b) return;
+          const r = b.dataset.r;
+          if (r === "close") close();
+          else if (r === "side") side.hidden = !side.hidden;
+          else if (r === "hl") addHl(b.dataset.c);
+          else if (r === "zi" || r === "zo") {
+            zoom = Math.min(2.5, Math.max(0.6, zoom + (r === "zi" ? 0.2 : -0.2)));
+            build(cur);
+          } else if (r === "go") {
+            const h = rec.hl.find((x) => x.id === b.dataset.id);
+            if (h) jump(h.p);
+          } else if (r === "del") {
+            const h = rec.hl.find((x) => x.id === b.dataset.id);
+            rec.hl = rec.hl.filter((x) => x.id !== b.dataset.id);
+            save();
+            if (h) drawHl(h.p);
+            refreshSide();
+          }
+        });
+        let rsT = 0,
+          lastW = sc.clientWidth;
+        const onResize = () => {
+          clearTimeout(rsT);
+          rsT = setTimeout(() => {
+            if (doc && sc.clientWidth !== lastW) {
+              lastW = sc.clientWidth;
+              build(cur);
+            }
+          }, 250);
+        };
+        window.addEventListener("resize", onResize);
+
+        try {
+          const lib = await loadPdfLib();
+          doc = await lib.getDocument({
+            url,
+            rangeChunkSize: 1 << 20,
+            disableAutoFetch: true,
+            disableStream: true,
+          }).promise;
+          const p1 = await doc.getPage(1),
+            v1 = p1.getViewport({ scale: 1 });
+          pagesEl._w1 = v1.width;
+          pagesEl._ratio = v1.height / v1.width;
+          q(".pdfr-n").textContent = "/ " + doc.numPages;
+          pgIn.max = doc.numPages;
+          msg.remove();
+          refreshSide();
+          build(Math.min(cur, doc.numPages));
+        } catch (err) {
+          msg.innerHTML = `Could not load this book (${esc(err && err.message || "error")}).<br><a href="${esc(url)}" target="_blank" rel="noopener" style="color:#7cc4ff">Open the PDF in a new tab</a>`;
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest(".lib-row a");
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        const h = a.getAttribute("href") || "";
+        if (!/\.pdf(\?|$)/i.test(h)) return;
+        e.preventDefault();
+        openBook(a.href, a.textContent.trim());
+      });
 
       document.addEventListener("click", (e) => {
         const el = e.target.closest("[data-act]");
@@ -31273,6 +31668,7 @@
 
       if (!loadError) save(false);
       render();
+      loadBooks();
       initFile();
       initCloud();
       let lastToday = today();
